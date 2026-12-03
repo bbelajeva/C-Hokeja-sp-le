@@ -170,7 +170,7 @@ void DrawGame() {
     if (!gameTimes[i].empty()) {                                         // ja jau ir iepriekseju speļu laiki
         float sum = 0;                                                   // saskaitisim laikus
         for (int t : gameTimes[i]) sum += t;
-        DrawTextEx(font, TextFormat("Average (10): %.1fs", sum / gameTimes[i].size()), { 20, 60 }, 30, 1, DARK_C);   // videjais laiks
+        DrawTextEx(font, TextFormat("Vidējais (10): %.1fs", sum / gameTimes[i].size()), { 20, 60 }, 30, 1, DARK_C);   // videjais laiks
     }
     if (best[i] > 0) {                                                   // labakais laiks
         DrawTextEx(font, TextFormat("Labākais: %ds", best[i]), { 20, 100 }, 30, 1, DARK_C);

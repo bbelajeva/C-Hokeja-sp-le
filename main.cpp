@@ -5,17 +5,22 @@
 #include <exception>
 
 int main(int argc, char* argv[]) {
-    try {                                                                // vispirms parbaudam argumentus (pirms loga)
+    SetTraceLogLevel(LOG_WARNING);                                       // <-- 1. ŠEIT (paslēpj garos raylib INFO tekstus)
+
+    try {                                                                // vispirms pārbaudām argumentus un obligātos failus (pirms loga)
         ReadArguments(argc, argv);
+        CheckRequiredFiles();                                            // <-- 2. ŠEIT (pārbauda 6 .png failus pirms loga atvēršanas)
     }
-    catch (const exception& e) {                                         // ja argumenti nepareizi
-        cerr << "Kluda: " << e.what() << endl;                           // izvadam kludas ziņojumu
+    catch (const exception& e) {                                         // ja argumenti nepareizi vai trūkst kāda attēla
+        cerr << "Kluda: " << e.what() << endl;                           // izvada kļūdas ziņojumu
         cerr << "Pareiza lietosana: Hokejists.exe [easy|medium|hard] [usa|germany]" << endl;
-        return 1;                                                        // beidzam programmu ar kludas kodu
+        cerr << "Nospied Enter, lai aizvertu..." << endl;
+        cin.get();                                                       // <-- 3. ŠEIT (gaida Enter, lai terminālis uzreiz neaizvērtos)
+        return 1;                                                        // programma beidzas, logs nemaz neatveras
     }
 
-    srand((unsigned)time(nullptr));                                      // random katru reizi cits
-    InitWindow(WIDTH, HEIGHT, "Hokejists - Sasniedz Vartus!");           // izveido logu
+    srand((unsigned)time(nullptr));                                      // tālāk viss pārējais kods paliek kā bija
+    InitWindow(WIDTH, HEIGHT, "Hokejists - Sasniedz Vartus!");
     InitAudioDevice();                                                   // iesledz skanu
     SetTargetFPS(FPS);                                                   // 60 kadri sekunde
     SetExitKey(KEY_NULL);                                                // lai ESC neaizver programmu

@@ -39,3 +39,4 @@ void SaveBestTimes() {
     for (int i = 0; i < 3; i++) {           // katrai gruteibai viena rinda: laiks un vards
         f << best[i] << " " << (bestName[i].empty() ? "-" : bestName[i]) << endl;
     }
+}

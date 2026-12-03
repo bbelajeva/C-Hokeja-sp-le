@@ -136,6 +136,7 @@ void UpdateGame();
 void DrawGame();
 
 // Resursi un argumenti
+void CheckRequiredFiles();
 void LoadImages();
 void LoadMyFont();
 void LoadMyMusic();

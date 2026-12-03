@@ -22,13 +22,6 @@ Rectangle Inflate(Rectangle r, float w, float h) {   // palielina taisnsturi uz 
     return { r.x - w / 2, r.y - h / 2, r.width + w, r.height + h };
 }
 
-template <typename T>                       // sablons - der int, float, double...
-T ClampValue(T value, T low, T high) {      // ieliek skaitli robezas no low lidz high
-    if (value < low) return low;            // ja par mazu, atgriez mazako
-    if (value > high) return high;          // ja par lielu, atgriez lielako
-    return value;                           // citadi atstaj ka bija
-}
-
 bool IsLetter(int c) {                      // vai simbols ir burts (latviesu burti ieskaitot)
     if (c >= 'a' && c <= 'z') return true;  // mazie burti
     if (c >= 'A' && c <= 'Z') return true;  // lielie burti
