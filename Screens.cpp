@@ -7,7 +7,7 @@ void UpdateNameEntry() {
     while (c > 0) {                                                      // vienā kadrā var but vairaki
         if (c >= '0' && c <= '9') {                                      // ja ievadits cipars
             nameError = "Kļūda: vārds nedrīkst saturēt ciparus!";
-        } else if (!IsLetter(c)) {                                       // ja nav burts (zimes, atstarpe...)
+        } else if (!IsLetter(c)) {                                       // ja nav burts (zimes, atstarpe)
             nameError = "Kļūda: atļauti tikai burti!";
         } else if (CountChars(playerName) >= MAX_NAME_LENGTH) {          // ja vards jau par garu
             nameError = "Kļūda: vārds ir pārāk garš (max 12 burti)!";

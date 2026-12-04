@@ -8,11 +8,11 @@ string ToLower(string text) {                                            // pār
 }
 
 void ReadArguments(int argc, char* argv[]) {                             // nolasa argumentus, piem. Hokejists.exe hard usa
-    if (argc > 3) {                                                      // maksimums 2 argumenti (gruteiba un valsts)
+    if (argc > 3) {                                                      // maksimums 2 argumenti (grutiba un valsts)
         throw invalid_argument("Par daudz arguments!");
     }
 
-    bool gotDifficulty = false;                                          // vai gruteiba jau nordita
+    bool gotDifficulty = false;                                          // vai grutiba jau nordita
     bool gotTeam = false;                                                // vai valsts jau nordita
 
     for (int i = 1; i < argc; i++) {                                     // argv[0] ir programmas nosaukums, tapec sakam no 1

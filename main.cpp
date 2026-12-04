@@ -5,17 +5,17 @@
 #include <exception>
 
 int main(int argc, char* argv[]) {
-    SetTraceLogLevel(LOG_WARNING);                                       // <-- 1. ŠEIT (paslēpj garos raylib INFO tekstus)
+    SetTraceLogLevel(LOG_WARNING);                                       //(paslēpj garos raylib INFO tekstus)
 
-    try {                                                                // vispirms pārbaudām argumentus un obligātos failus (pirms loga)
+    try {                                                                //vispirms pārbaudām argumentus un obligātos failus (pirms loga)
         ReadArguments(argc, argv);
-        CheckRequiredFiles();                                            // <-- 2. ŠEIT (pārbauda 6 .png failus pirms loga atvēršanas)
+        CheckRequiredFiles();                                            //(pārbauda 6 .png failus pirms loga atvēršanas)
     }
     catch (const exception& e) {                                         // ja argumenti nepareizi vai trūkst kāda attēla
         cerr << "Kluda: " << e.what() << endl;                           // izvada kļūdas ziņojumu
         cerr << "Pareiza lietosana: Hokejists.exe [easy|medium|hard] [usa|germany]" << endl;
         cerr << "Nospied Enter, lai aizvertu..." << endl;
-        cin.get();                                                       // <-- 3. ŠEIT (gaida Enter, lai terminālis uzreiz neaizvērtos)
+        cin.get();                                                       //(gaida Enter, lai terminālis uzreiz neaizvērtos)
         return 1;                                                        // programma beidzas, logs nemaz neatveras
     }
 

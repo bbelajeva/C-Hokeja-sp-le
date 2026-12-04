@@ -36,7 +36,7 @@ void LoadBestTimes() {
 
 void SaveBestTimes() {
     ofstream f("best_times.txt");           // atver failu rakstisanai (veco saturu parraksta)
-    for (int i = 0; i < 3; i++) {           // katrai gruteibai viena rinda: laiks un vards
+    for (int i = 0; i < 3; i++) {           // katrai grutibai viena rinda: laiks un vards
         f << best[i] << " " << (bestName[i].empty() ? "-" : bestName[i]) << endl;
     }
 }
